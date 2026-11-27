@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00695c">
+<title>Gerund & Infinitive · Practice</title>
+<style>
+:root{
+  --p:#00897b;--p2:#00695c;--s:#2e7d32;--e:#c62828;--w:#ef6c00;
+  --bg:#eef6f4;--c:#fff;--t:#0f1f1c;--m:#5a6e68;--b:#c5d5d0;
+  --ok:rgba(46,125,50,.12);--bad:rgba(198,40,40,.12);
+}
+[data-theme=dark]{
+  --p:#4db6ac;--p2:#26a69a;--s:#66bb6a;--e:#ef5350;--w:#ffb74d;
+  --bg:#0d1413;--c:#15201e;--t:#e6f2ef;--m:#9ab0aa;--b:#2a3a36;
+  --ok:rgba(102,187,106,.15);--bad:rgba(239,83,80,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh;padding-bottom:88px}
+header{background:linear-gradient(135deg,#004d40,#00695c 45%,#00897b);color:#fff;padding:14px 12px 12px;text-align:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+header h1{font-size:1.12rem;font-weight:700}
+header p{font-size:.74rem;opacity:.9;margin-top:3px}
+.tools{margin-top:8px}
+.tools button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;padding:5px 12px;border-radius:16px;font-size:.72rem;font-weight:600;margin:0 2px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 24px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.tab{padding:6px 11px;border:2px solid var(--b);border-radius:18px;background:var(--c);font-size:.7rem;font-weight:600;color:var(--p)}
+.tab.active{background:var(--p);color:#fff;border-color:var(--p)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:11px}
+.card h3{font-size:.95rem;color:var(--p);margin-bottom:8px}
+.rule{padding:10px;border-left:4px solid var(--p);background:var(--bg);border-radius:0 8px 8px 0;margin-bottom:8px;font-size:.86rem}
+.rule b{display:block;color:var(--p);margin-bottom:2px}
+.ex{font-style:italic;color:var(--m);font-size:.8rem;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.68rem;font-weight:700;background:rgba(0,137,123,.12);color:var(--p);margin-right:4px}
+.q{padding:12px 0;border-bottom:1px solid var(--b)}
+.q:last-child{border-bottom:none}
+.q-n{font-size:.66rem;font-weight:700;color:var(--p);margin-bottom:4px}
+.q-t{font-weight:600;font-size:.9rem;margin-bottom:8px;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{padding:10px 12px;border:2px solid var(--b);border-radius:8px;background:var(--c);text-align:left;font-size:.86rem}
+.opt.sel{border-color:var(--p);background:rgba(0,137,123,.08)}
+[data-theme=dark] .opt.sel{background:rgba(77,182,172,.12)}
+.opt.ok{border-color:var(--s);background:var(--ok);color:var(--s)}
+.opt.bad{border-color:var(--e);background:var(--bad);color:var(--e)}
+.opt:disabled{pointer-events:none}
+.fb{font-size:.76rem;margin-top:6px;min-height:1.1em}
+.fb.ok{color:var(--s)}.fb.bad{color:var(--e)}
+.btn{padding:10px 14px;border:none;border-radius:8px;background:var(--p);color:#fff;font-weight:600;font-size:.85rem;margin:3px 2px}
+.btn.sec{background:var(--c);color:var(--p);border:2px solid var(--b)}
+.score{text-align:center;font-weight:700;margin:10px 0 4px}
+.bar{height:8px;background:var(--b);border-radius:4px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:linear-gradient(90deg,var(--p),var(--s));width:0;transition:width .3s}
+.sticky{position:sticky;bottom:0;background:var(--c);border-top:1px solid var(--b);padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:20}
+.gap-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.9rem;line-height:1.7}
+.gap-row select{padding:6px 8px;border:2px solid var(--b);border-radius:6px;background:var(--c);font-size:.85rem;min-width:100px}
+.gap-row select.ok{border-color:var(--s)}.gap-row select.bad{border-color:var(--e)}
+.err{background:var(--bg);padding:10px;border-radius:8px;font-size:.9rem;margin-bottom:6px}
+.err .w{color:var(--e);text-decoration:line-through;margin-right:6px}
+.hint{font-size:.75rem;color:var(--m);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:8px 0}
+th,td{border:1px solid var(--b);padding:6px 8px;text-align:left}
+th{background:var(--bg);color:var(--p)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gerund & Infinitive</h1>
+  <p>Герундий · простой инфинитив (to do)</p>
+  <div class="tools">
+    <button type="button" onclick="toggleTheme()">🌓 Тема</button>
+    <button type="button" onclick="resetAll()">↺ Сброс</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+</div>
+
+<script>
+const STORE='gerundInfSimple_v1';
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function toggleTheme(){const d=document.documentElement;d.setAttribute('data-theme',d.getAttribute('data-theme')==='dark'?'':'dark');}
+function loadS(){try{return JSON.parse(localStorage.getItem(STORE)||'{}');}catch(e){return{};}}
+function saveS(d){try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}
+function persist(k,ok,t){const d=loadS();d[k]={ok,total:t,at:new Date().toISOString()};saveS(d);}
+function norm(s){return String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
+
+const DATA={
+  choose:[
+    {q:'I enjoy ___ in the park.',a:'walking',o:['walking','to walk','walk','walked']},
+    {q:'She decided ___ a new job.',a:'to look for',o:['to look for','looking for','look for','looked for']},
+    {q:'They finished ___ the report yesterday.',a:'writing',o:['writing','to write','write','wrote']},
+    {q:'We hope ___ you soon.',a:'to see',o:['to see','seeing','see','saw']},
+    {q:'He suggested ___ by train.',a:'going',o:['going','to go','go','went']},
+    {q:'I want ___ English better.',a:'to speak',o:['to speak','speaking','speak','spoke']},
+    {q:'Would you mind ___ the window?',a:'opening',o:['opening','to open','open','opened']},
+    {q:'She promised ___ on time.',a:'to arrive',o:['to arrive','arriving','arrive','arrived']},
+    {q:'I avoid ___ late at night.',a:'driving',o:['driving','to drive','drive','drove']},
+    {q:'They plan ___ abroad next year.',a:'to study',o:['to study','studying','study','studied']},
+    {q:'Stop ___! I can\'t hear you.',a:'talking',o:['talking','to talk','talk','talked']},
+    {q:'Don\'t forget ___ the door.',a:'to lock',o:['to lock','locking','lock','locked']},
+    {q:'I\'m looking forward to ___ you.',a:'meeting',o:['meeting','to meet','meet','met']},
+    {q:'It\'s important ___ carefully.',a:'to listen',o:['to listen','listening','listen','listened']},
+    {q:'He kept ___ the same mistake.',a:'making',o:['making','to make','make','made']},
+    {q:'She refused ___ the form.',a:'to sign',o:['to sign','signing','sign','signed']}
+  ],
+  gaps:[
+    {t:['I don\'t mind ',' early.'],a:['getting up'],o:[['getting up','to get up','get up']]},
+    {t:['She agreed ',' us.'],a:['to help'],o:[['to help','helping','help']]},
+    {t:['They spent the evening ',' films.'],a:['watching'],o:[['watching','to watch','watch']]},
+    {t:['We can\'t afford ',' a new car.'],a:['to buy'],o:[['to buy','buying','buy']]},
+    {t:['He admitted ',' the window.'],a:['breaking'],o:[['breaking','to break','break']]},
+    {t:['Remember ',' your passport!'],a:['to take'],o:[['to take','taking','take']]},
+    {t:['I\'m used to ',' in a big city.'],a:['living'],o:[['living','to live','live']]},
+    {t:['It was nice ',' you again.'],a:['to see'],o:[['to see','seeing','see']]}
+  ],
+  error:[
+    {w:'I enjoy to swim in the sea.',r:'I enjoy swimming in the sea.'},
+    {w:'She decided going home early.',r:'She decided to go home early.'},
+    {w:'Would you mind to wait a moment?',r:'Would you mind waiting a moment?'},
+    {w:'He suggested to take a taxi.',r:'He suggested taking a taxi.'},
+    {w:'I want speaking to the manager.',r:'I want to speak to the manager.'},
+    {w:'Don\'t forget locking the door.',r:'Don\'t forget to lock the door.'},
+    {w:'They finished to clean the kitchen.',r:'They finished cleaning the kitchen.'},
+    {w:'We hope seeing you soon.',r:'We hope to see you soon.'}
+  ],
+  mix:[
+    {q:'After verbs like enjoy, finish, avoid, mind → usually ___',a:'gerund (V-ing)',o:['gerund (V-ing)','to-infinitive','bare infinitive','past simple']},
+    {q:'After decide, hope, promise, want, plan, refuse → usually ___',a:'to-infinitive',o:['to-infinitive','gerund (V-ing)','bare infinitive','present continuous']},
+    {q:'After prepositions (interested in, good at, look forward to) → ___',a:'gerund (V-ing)',o:['gerund (V-ing)','to-infinitive','bare infinitive','base form']},
+    {q:'After adjectives (happy, ready, important) → often ___',a:'to-infinitive',o:['to-infinitive','gerund (V-ing)','past participle','present continuous']},
+    {q:'I stopped ___ coffee because it was late. (quit the habit)',a:'drinking',o:['drinking','to drink','drink','drank']},
+    {q:'I stopped ___ a coffee on the way. (paused in order to)',a:'to drink',o:['to drink','drinking','drink','drank']},
+    {q:'Remember ___ the lights before you leave! (don\'t forget)',a:'to turn off',o:['to turn off','turning off','turn off','turned off']},
+    {q:'I remember ___ her at the party. (memory of the past)',a:'meeting',o:['meeting','to meet','meet','met']}
+  ]
+};
+
+let state={};
+
+function build(){
+  const tabs=[['theory','Теория'],['choose','Выбор'],['gaps','Пропуски'],['error','Ошибки'],['mix','Микс'],['result','Итог']];
+  document.getElementById('tabs').innerHTML=tabs.map(([id,lab])=>
+    `<button type="button" class="tab" data-p="${id}" onclick="show('${id}')">${lab}</button>`).join('');
+
+  const theory=`<div class="panel" id="p-theory"><div class="card">
+    <h3>Что это?</h3>
+    <div class="two">
+      <div class="rule"><b>Gerund = V-ing</b>
+        <div class="ex">swimming, reading, going</div>
+        Как «существительное» из глагола
+      </div>
+      <div class="rule"><b>Simple infinitive = to + V</b>
+        <div class="ex">to swim, to read, to go</div>
+        Простой инфинитив с to
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">После каких глаголов?</h3>
+    <div class="rule"><b><span class="pill">GERUND</span> enjoy, finish, avoid, mind, suggest, keep, admit, spend time, look forward to, be used to, be good at…</b>
+      <div class="ex">I enjoy reading. · She suggested going by bus. · Would you mind waiting?</div>
+    </div>
+    <div class="rule"><b><span class="pill">TO + INF</span> want, decide, hope, promise, plan, refuse, agree, learn, need, afford, offer, fail…</b>
+      <div class="ex">I want to learn English. · They decided to stay. · She promised to call.</div>
+    </div>
+
+    <h3 style="margin-top:14px">Ещё правила</h3>
+    <div class="rule"><b>После предлогов → gerund</b>
+      <div class="ex">interested in learning · before leaving · without saying · thank you for helping</div>
+    </div>
+    <div class="rule"><b>После прилагательных → часто to-infinitive</b>
+      <div class="ex">happy to help · ready to go · important to remember · nice to meet you</div>
+    </div>
+    <div class="rule"><b>Цель / «чтобы» → to-infinitive</b>
+      <div class="ex">I went to the shop to buy milk.</div>
+    </div>
+
+    <h3 style="margin-top:14px">Осторожно: разный смысл</h3>
+    <table>
+      <tr><th>Глагол</th><th>Gerund</th><th>to-infinitive</th></tr>
+      <tr><td>stop</td><td>quit the action<br><i>stop smoking</i></td><td>pause in order to<br><i>stop to smoke</i></td></tr>
+      <tr><td>remember</td><td>memory of past<br><i>I remember meeting her</i></td><td>don\'t forget to<br><i>remember to call</i></td></tr>
+      <tr><td>forget</td><td>memory failed<br><i>I\'ll never forget meeting…</i></td><td>fail to do<br><i>don\'t forget to lock</i></td></tr>
+      <tr><td>try</td><td>experiment<br><i>try running</i></td><td>attempt<br><i>try to open</i></td></tr>
+    </table>
+  </div></div>`;
+
+  const panels=['choose','gaps','error','mix'].map(k=>{
+    const titles={choose:'Выбор ответа',gaps:'Пропуски',error:'Исправь ошибки',mix:'Микс и контрасты'};
+    return `<div class="panel" id="p-${k}"><div class="card"><h3>${titles[k]}</h3>
+      <p class="hint">Варианты перемешаны. Подсказок до проверки нет.</p>
+      <div class="bar"><div class="fill" id="fill-${k}"></div></div>
+      <div id="box-${k}"></div>
+      <div class="score" id="score-${k}"></div></div>
+      <div class="sticky">
+        <button class="btn" onclick="check('${k}')">Проверить</button>
+        <button class="btn sec" onclick="render('${k}')">Заново</button>
+      </div></div>`;
+  }).join('');
+
+  document.getElementById('panels').innerHTML=theory+panels+
+    `<div class="panel" id="p-result"><div class="card"><h3>Итог</h3><div id="box-result"></div></div></div>`;
+
+  ['choose','gaps','error','mix'].forEach(render);
+  show('theory');
+}
+
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.p===id));
+  const el=document.getElementById('p-'+id);
+  if(el) el.classList.add('active');
+  if(id==='result') showResult();
+  window.scrollTo(0,0);
+}
+
+function render(k){
+  const d=DATA[k];
+  if(k==='choose'||k==='mix'){
+    const items=d.map((it,i)=>({...it,_o:shuffle(it.o),_i:i}));
+    state[k]={items,ans:{},done:false};
+    document.getElementById('box-'+k).innerHTML=items.map((it,idx)=>`
+      <div class="q" data-i="${idx}">
+        <div class="q-n">${idx+1} / ${items.length}</div>
+        <div class="q-t">${esc(it.q)}</div>
+        <div class="opts">${it._o.map(o=>`<button type="button" class="opt" data-v="${esc(o)}" onclick="sel('${k}',${idx},this)">${esc(o)}</button>`).join('')}</div>
+        <div class="fb" id="fb-${k}-${idx}"></div>
+      </div>`).join('');
+  } else if(k==='gaps'){
+    state.gaps={items:d};
+    document.getElementById('box-gaps').innerHTML=d.map((g,idx)=>{
+      let h=`<div class="q"><div class="q-n">${idx+1}</div><div class="gap-row">`;
+      g.t.forEach((part,pi)=>{
+        h+=esc(part);
+        if(pi<g.a.length){
+          const opts=shuffle(g.o[pi]);
+          h+=`<select data-g="${idx}" data-p="${pi}"><option value="">—</option>${opts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`;
+        }
+      });
+      return h+`</div><div class="fb" id="fb-gaps-${idx}"></div></div>`;
+    }).join('');
+  } else if(k==='error'){
+    state.error={items:d};
+    document.getElementById('box-error').innerHTML=d.map((e,idx)=>`
+      <div class="q"><div class="q-n">${idx+1}</div>
+      <div class="err"><span class="w">${esc(e.w)}</span></div>
+      <input type="text" id="err-${idx}" placeholder="Правильный вариант" style="width:100%;padding:10px;border:2px solid var(--b);border-radius:8px;background:var(--c);margin-top:6px">
+      <div class="fb" id="fb-error-${idx}"></div></div>`).join('');
+  }
+  document.getElementById('score-'+k).textContent='';
+  const fill=document.getElementById('fill-'+k);
+  if(fill) fill.style.width='0';
+}
+
+function sel(k,i,btn){
+  if(state[k].done) return;
+  state[k].ans[i]=btn.dataset.v;
+  btn.parentElement.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function check(k){
+  if(k==='choose'||k==='mix'){
+    const st=state[k]; st.done=true; let ok=0;
+    st.items.forEach((it,idx)=>{
+      const a=st.ans[idx], good=a===it.a; if(good) ok++;
+      document.querySelectorAll(`#box-${k} .q[data-i="${idx}"] .opt`).forEach(b=>{
+        b.disabled=true;
+        if(b.dataset.v===it.a) b.classList.add('ok');
+        else if(b.dataset.v===a&&!good) b.classList.add('bad');
+      });
+      const fb=document.getElementById(`fb-${k}-${idx}`);
+      fb.className='fb '+(good?'ok':'bad');
+      fb.textContent=good?'✓':'✗ '+it.a;
+    });
+    document.getElementById('score-'+k).textContent=ok+' / '+st.items.length;
+    document.getElementById('fill-'+k).style.width=(ok/st.items.length*100)+'%';
+    persist(k,ok,st.items.length);
+  } else if(k==='gaps'){
+    let ok=0,total=0;
+    state.gaps.items.forEach((g,idx)=>{
+      let all=true;
+      g.a.forEach((ans,pi)=>{
+        total++;
+        const sel=document.querySelector(`select[data-g="${idx}"][data-p="${pi}"]`);
+        if(sel.value===ans){ok++;sel.className='ok';} else {all=false;sel.className='bad';}
+        sel.disabled=true;
+      });
+      const fb=document.getElementById('fb-gaps-'+idx);
+      fb.className='fb '+(all?'ok':'bad');
+      fb.textContent=all?'✓':'✗ '+g.a.join(' · ');
+    });
+    document.getElementById('score-gaps').textContent=ok+' / '+total;
+    document.getElementById('fill-gaps').style.width=(total?ok/total*100:0)+'%';
+    persist('gaps',ok,total);
+  } else if(k==='error'){
+    let ok=0;
+    state.error.items.forEach((e,idx)=>{
+      const v=norm(document.getElementById('err-'+idx).value);
+      const good=v===norm(e.r); if(good) ok++;
+      const fb=document.getElementById('fb-error-'+idx);
+      fb.className='fb '+(good?'ok':'bad');
+      fb.textContent=good?'✓':e.r;
+      document.getElementById('err-'+idx).disabled=true;
+    });
+    document.getElementById('score-error').textContent=ok+' / '+state.error.items.length;
+    document.getElementById('fill-error').style.width=(ok/state.error.items.length*100)+'%';
+    persist('error',ok,state.error.items.length);
+  }
+}
+
+function showResult(){
+  const d=loadS();
+  const keys=['choose','gaps','error','mix'];
+  let h='',sumO=0,sumT=0;
+  keys.forEach(k=>{
+    const r=d[k];
+    if(r){sumO+=r.ok;sumT+=r.total;h+=`<div class="rule"><b>${k}</b> ${r.ok}/${r.total}</div>`;}
+    else h+=`<div class="rule" style="opacity:.6"><b>${k}</b> ещё не проверено</div>`;
+  });
+  if(sumT) h+=`<div class="score">Всего: ${sumO} / ${sumT} (${Math.round(sumO/sumT*100)}%)</div>`;
+  document.getElementById('box-result').innerHTML=h||'<p class="hint">Пройдите упражнения и нажмите «Проверить».</p>';
+}
+
+function resetAll(){
+  localStorage.removeItem(STORE);
+  build();
+}
+
+build();
+</script>
+</body>
+</html>
